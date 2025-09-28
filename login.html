@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #060010, #2d004f);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .login-container {
+    background-color: rgba(20, 0, 40, 0.85);
+    padding: 3em;
+    border-radius: 1em;
+    box-shadow: 0 0 2em rgba(150, 50, 255, 0.5);
+    width: 350px;
+    text-align: center;
+    color: white;
+    position: relative;
+  }
+
+  .login-container h2 {
+    margin-bottom: 2em;
+    font-size: 2rem;
+    background: linear-gradient(90deg, #d9b0ff, #9a4dff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: gradientMove 4s ease infinite;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .login-container input, .login-container select {
+    width: 90%;
+    padding: 0.8em;
+    margin-bottom: 1.5em;
+    border-radius: 0.5em;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+  }
+
+  .login-container button {
+    --glow-color: rgb(217, 176, 255);
+    --glow-spread-color: rgba(191, 123, 255, 0.781);
+    --enhanced-glow-color: rgb(231, 206, 255);
+    --btn-color: rgb(100, 61, 136);
+    border: .25em solid var(--glow-color);
+    padding: 0.8em 2em;
+    color: var(--glow-color);
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: var(--btn-color);
+    border-radius: 1em;
+    outline: none;
+    box-shadow: 0 0 1em .25em var(--glow-color),
+               0 0 4em 1em var(--glow-spread-color),
+               inset 0 0 .75em .25em var(--glow-color);
+    text-shadow: 0 0 .5em var(--glow-color);
+    margin-top: 1em;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .login-container button:hover {
+    color: var(--btn-color);
+    background-color: var(--glow-color);
+    box-shadow: 0 0 1em .25em var(--glow-color),
+               0 0 4em 2em var(--glow-spread-color),
+               inset 0 0 .75em .25em var(--glow-color);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="login-container" id="loginContainer">
+  <h2>Login to Chat</h2>
+  <input type="text" id="nickname" placeholder="Nickname" required>
+  <select id="gender" required>
+    <option value="">Select Gender</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+  <button onclick="loginChat()">Start</button>
+</div>
+
+<script>
+  // Load saved data
+  window.onload = () => {
+    const savedNickname = localStorage.getItem('nickname');
+    const savedGender = localStorage.getItem('gender');
+    if(savedNickname) document.getElementById('nickname').value = savedNickname;
+    if(savedGender) document.getElementById('gender').value = savedGender;
+  }
+
+  // Enter key support
+  document.getElementById('nickname').addEventListener('keypress', e => { if(e.key==='Enter') loginChat(); });
+  document.getElementById('gender').addEventListener('keypress', e => { if(e.key==='Enter') loginChat(); });
+
+  // Login function
+  function loginChat() {
+    const nickname = document.getElementById('nickname').value.trim();
+    const gender = document.getElementById('gender').value;
+
+    if(!nickname || !gender){
+      alert("Please fill in nickname and gender!");
+      return;
+    }
+
+    if(nickname.length < 3){
+      alert("Nickname must be at least 3 characters!");
+      return;
+    }
+
+    localStorage.setItem('nickname', nickname);
+    localStorage.setItem('gender', gender);
+    window.location.href = 'chat.html';
+  }
+</script>
+
+</body>
+</html>

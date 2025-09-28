@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .overlay h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px #000;
+    }
+
+    .overlay button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #4f46e5;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .overlay button:hover {
+      background: #4338ca;
+    }
+
+    .lightning-container {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="lightning"></div>
+  <div class="overlay">
+    <h1>⚡ Welcome to Chat App ⚡</h1>
+    <button onclick="location.href='chat.html'">Start Chatting</button>
+  </div>
+
+  <!-- استدعاء React Lightning -->
+  <script type="module">
+    import Lightning from './lightning.js';
+    const root = document.getElementById("lightning");
+    const comp = Lightning();
+    root.appendChild(comp);
+  </script>
+</body>
+</html>
